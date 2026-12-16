@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sou Concurseiro e Vou Passar</title>
+  <meta name="description" content="Assista ao vídeo.">
+  <meta name="theme-color" content="#000000">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sou Concurseiro e Vou Passar">
+  <meta property="og:description" content="Assista ao vídeo.">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1099753998219885');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1099753998219885&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .video-wrapper {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: #000;
+    }
+
+    .video-wrapper vturb-smartplayer { max-width: 100% !important; }
+
+    .rodape {
+      margin-top: auto;
+      padding-top: 28px;
+      text-align: center;
+      color: #9a9a9a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 420px) {
+      body { padding-top: 14px; }
+    }
+  </style>
+
+  <script>
+  /* Repassa os parâmetros do anúncio (utm_*, fbclid, gclid) para o link do botão do Vturb.
+     O player só injeta o próprio "vtid"; sem isto a venda chega na Hubla sem origem. */
+  (function () {
+    var KEYS = /^(utm_[a-z]+|fbclid|gclid|ttclid|src|sck)$/i;
+    var params = {};
+    try {
+      var cur = new URLSearchParams(location.search);
+      var raw = false;
+      cur.forEach(function (v, k) {
+        if (!KEYS.test(k)) return;
+        if (/\{\{|\}\}|^undefined$/.test(v)) { raw = true; return; } /* macro da Meta não substituída */
+        params[k] = v;
+      });
+      if (raw) { params.utm_source = params.utm_source || "FB"; params.utm_medium = "meta_sem_macro"; }
+      var saved = sessionStorage.getItem("pp_params");
+      if (Object.keys(params).length) sessionStorage.setItem("pp_params", JSON.stringify(params));
+      else if (saved) params = JSON.parse(saved);
+    } catch (e) {}
+    function isCheckout(u) { return /(^|\.)(hub\.la|hubla\.com|hubla\.com\.br)$/i.test(u.hostname); }
+    /* O link curto da Hubla (hub.la/r/...) redireciona e SUBSTITUI os utm_* pelos fixos do link.
+       Para a origem do anúncio chegar na fatura, vamos direto ao checkout. */
+    var DIRETO = {
+      "playpassei_ass2_plataforma": "https://pay.hub.la/LX1IAQgx4ZXNArYQmCVl",
+      "p1uakd6Sm2IPtLxReCu7": "https://pay.hub.la/LX1IAQgx4ZXNArYQmCVl"  /* botão da VSL curta */
+    };
+    function withParams(href) {
+      try {
+        var u = new URL(href, location.href);
+        if (!isCheckout(u)) return href;
+        var m = u.pathname.match(/^\/r\/([^\/?#]+)/);
+        if (m && DIRETO[m[1]]) { var d = new URL(DIRETO[m[1]]); u.searchParams.forEach(function (v, k) { d.searchParams.set(k, v); }); u = d; }
+        Object.keys(params).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, params[k]); });
+        return u.toString();
+      } catch (e) { return href; }
+    }
+    if (!Object.keys(params).length) return;
+    document.addEventListener("click", function (ev) {
+      var path = ev.composedPath ? ev.composedPath() : [ev.target];
+      for (var i = 0; i < path.length; i++) {
+        var el = path[i];
+        if (el && el.tagName === "A" && el.href) { el.href = withParams(el.href); break; }
+      }
+    }, true);
+    var open = window.open;
+    window.open = function (url) {
+      if (typeof url === "string") arguments[0] = withParams(url);
+      return open.apply(window, arguments);
+    };
+  })();
+  </script>
+</head>
+<body>
+  <main class="video-wrapper">
+    <!-- VSL CURTA (Play-Passei-VSL-editada.mp4, botão aos 7:23) — player avulso, fora do teste A/B -->
+    <vturb-smartplayer id="vid-6ab5b9a5e9f08097a6cacbd8" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+    <script type="text/javascript">
+      var s = document.createElement("script");
+      s.src = "https://scripts.converteai.net/98f98845-02a5-4e75-a39a-bbafedfa3212/players/6ab5b9a5e9f08097a6cacbd8/v4/player.js",
+      s.async = !0, document.head.appendChild(s);
+    </script>
+  </main>
+
+  <footer class="rodape">Sou Concurseiro e Vou Passar</footer>
+</body>
+</html>
